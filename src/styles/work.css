@@ -675,90 +675,78 @@
     font-size: clamp(0.68rem, 3.6cqi, 0.95rem);
 }
 
-/* Кинотеатр: тёмный зал, кресла и диваны из самого приложения */
+/* Кинотеатр: места — такие же блоки, как на башне */
 .cover--cinema {
     display: grid;
     grid-template-rows: auto 1fr auto;
     justify-items: center;
     gap: 14px;
     padding: 24px 22px 24px;
-    background: #2d2a2a;
+    background: var(--rust);
 }
 
 .screen {
-    width: min(82%, 400px);
-    aspect-ratio: 608 / 228;
-    filter: drop-shadow(0 16px 30px rgba(255, 159, 196, 0.42));
-}
-
-.screen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    mask: url('/img/cinema/screen.svg') center / 100% 100% no-repeat;
-    transform: perspective(560px) rotateY(calc(var(--side, 0) * -32deg)) scale(calc(1 - var(--far, 0) * 0.2));
+    width: min(100%, 500px);
+    padding: 8px 0 11px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+    font-weight: 650;
+    text-align: center;
+    transform: perspective(560px) rotateY(calc(var(--side, 0) * -26deg)) scale(calc(1 - var(--far, 0) * 0.16));
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .seats {
     display: grid;
     align-content: center;
-    gap: 9px;
+    gap: 8px;
     width: min(100%, 500px);
 }
 
 .seats__row {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
-    gap: 5px;
+    gap: 8px;
 }
 
 .seat {
-    --shape: url('/img/cinema/seat.svg');
-    --face: #fff;
-    position: relative;
-    height: clamp(30px, 2.7vw, 38px);
-}
-
-.seat--vip {
-    --shape: url('/img/cinema/sofa.svg');
-    grid-column: span 2;
-    height: clamp(32px, 3.1vw, 43px);
-}
-
-.seat::before {
-    position: absolute;
-    inset: 0;
+    --face: #1f1b19;
+    --edge: #000;
+    height: clamp(32px, 3vw, 43px);
+    border-radius: 9px;
     background: var(--face);
-    content: '';
-    mask: var(--shape) center / contain no-repeat;
+    box-shadow: inset 0 -4px 0 var(--edge), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
     transition: transform 0.12s, background-color 0.12s;
 }
 
-.seat:focus-visible {
-    outline-color: #fff;
+.seats__row:last-child {
+    margin-top: 8px;
+}
+
+.seat--vip {
+    grid-column: span 2;
+    --face: #6d1d3a;
+    --edge: #43102a;
 }
 
 .seat:disabled {
-    --face: #d57356;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px rgba(18, 18, 18, 0.28);
     cursor: not-allowed;
 }
 
 .seat[aria-pressed='true'] {
-    --face: #9567f7;
+    --face: var(--sun);
+    --edge: #c98f00;
 }
 
-.seat:active::before {
+.seat:active {
     transform: translateY(2px);
 }
 
 @media (hover: hover) {
     .seat:not(:disabled, [aria-pressed='true']):hover {
-        --face: #cdb6ff;
-    }
-
-    .seat:not(:disabled):hover::before {
-        transform: translateY(-2px);
+        --face: #4b403b;
     }
 }
 
