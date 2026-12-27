@@ -1,0 +1,333 @@
+/* Опыт: ряды башни. Открытый ряд выезжает из стопки */
+.career {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(28px, 6vw, 96px);
+    align-items: start;
+}
+
+.career__tower {
+    position: sticky;
+    top: 60px;
+}
+
+.career__tower svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.level {
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.25, 1.25, 0.45, 1);
+}
+
+.level.is-open {
+    transform: translate(46px, 19.5px);
+}
+
+.level__tile {
+    transition: fill 0.25s;
+}
+
+.career__list {
+    display: grid;
+    gap: 10px;
+}
+
+.career details {
+    border-radius: var(--radius-key);
+    background: #222221;
+}
+
+.career details[open] {
+    background: var(--white);
+    color: var(--black);
+}
+
+.career summary {
+    display: grid;
+    grid-template-columns: 9.5em 1fr auto;
+    align-items: center;
+    gap: 4px 16px;
+    min-height: 66px;
+    padding: 14px 20px;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+.career summary::-webkit-details-marker {
+    display: none;
+}
+
+.career__when {
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.career details[open] .career__when {
+    color: #5f5f58;
+}
+
+.career__what {
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.career summary .icon {
+    transition: transform 0.25s;
+}
+
+.career details[open] summary .icon {
+    transform: rotate(45deg);
+}
+
+.career details > div {
+    display: grid;
+    gap: 12px;
+    max-width: 64ch;
+    padding: 2px 20px 22px calc(9.5em + 36px);
+}
+
+.career li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.career li::before {
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 2.5px;
+    background: var(--go);
+    content: '';
+}
+
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 6vw, 96px);
+    align-items: center;
+    margin-bottom: clamp(64px, 8vw, 110px);
+}
+
+.portrait {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sheet);
+    background: var(--sun);
+    aspect-ratio: 1 / 1.04;
+}
+
+.portrait__face,
+.portrait__eyes {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* Под прорезями глаз: белок и радужки, которые следят за курсором */
+.portrait__eyes::before {
+    position: absolute;
+    top: 43%;
+    left: 31%;
+    width: 38%;
+    height: 12%;
+    background: linear-gradient(#cfcdca, #e9e8e6 45%);
+    content: '';
+}
+
+.portrait__iris {
+    position: absolute;
+    top: 48.86%;
+    left: 39.52%;
+    width: 7.4%;
+    height: auto;
+    transform: translate(calc(-50% + var(--ex, 0) * 1%), calc(-50% + var(--ey, 0) * 1%));
+    transition: transform 0.12s ease-out;
+}
+
+.portrait__iris--right {
+    left: 60.67%;
+}
+
+.about__text {
+    display: grid;
+    gap: 20px;
+}
+
+.about__text .display {
+    margin-bottom: 8px;
+    font-size: clamp(2.1rem, 4vw, 3.6rem);
+}
+
+.about__text p {
+    max-width: 58ch;
+    font-size: 1.1rem;
+}
+
+.tools {
+    display: grid;
+    gap: 22px;
+}
+
+.tools__grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tool {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 10px;
+    min-height: 104px;
+    padding: 12px 6px;
+    border-radius: var(--radius-key);
+    background: var(--raised);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 0.12s, transform 0.12s;
+}
+
+.tool .icon {
+    width: 28px;
+    height: 28px;
+}
+
+.tool:active {
+    transform: scale(0.96);
+}
+
+.tool[aria-pressed='true'] {
+    background: var(--sun);
+    color: var(--black);
+}
+
+.tools__used {
+    min-height: 3em;
+    font-size: 1.1rem;
+}
+
+.contact {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    padding: clamp(84px, 12vw, 170px) var(--gutter) calc(190px + var(--safe-bottom));
+    background: var(--go);
+    color: var(--black);
+    text-align: center;
+}
+
+.contact :focus-visible {
+    outline-color: var(--black);
+}
+
+.contact .display {
+    font-size: clamp(3.4rem, 13vw, 11rem);
+    font-weight: 230;
+    line-height: 0.95;
+}
+
+.contact p {
+    font-size: 1.2rem;
+}
+
+.contact__mail {
+    display: flex;
+    gap: 8px;
+    max-width: 100%;
+    margin-top: 34px;
+}
+
+.contact__mail .button {
+    min-height: 66px;
+    font-size: clamp(1rem, 4.3vw, 1.3rem);
+}
+
+.contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 30px;
+    margin-top: 18px;
+}
+
+.contact__links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.contact__links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+@media (max-width: 860px) {
+    .career {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .career__tower {
+        position: static;
+        width: min(330px, 100%);
+        margin-inline: auto;
+    }
+
+    .career summary {
+        grid-template-columns: 1fr auto;
+    }
+
+    .career__when {
+        grid-row: 1;
+    }
+
+    .career__what {
+        grid-row: 2;
+    }
+
+    .career summary .icon {
+        grid-row: 1 / 3;
+        grid-column: 2;
+    }
+
+    .career details > div {
+        padding-left: 20px;
+    }
+
+    .tools__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tool {
+        min-height: 92px;
+        font-size: clamp(0.76rem, 3.2vw, 0.95rem);
+    }
+
+    .contact__mail .button {
+        padding-inline: 18px;
+    }
+}
+
+@media (max-width: 680px) {
+    .about {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portrait {
+        max-width: 420px;
+    }
+}

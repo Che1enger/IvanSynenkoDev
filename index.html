@@ -1,99 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ivansynenko.dev</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ivan Synenko, front-end developer</title>
+    <meta name="description" content="Front-end developer in Tallinn, Estonia. React apps, a 3D block puzzle, a photo editor and more, all with covers you can play with.">
+    <meta name="theme-color" content="#fcba00">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ivan Synenko, front-end developer">
+    <meta property="og:description" content="I build interfaces you can play with.">
+    <meta property="og:image" content="%SITE_URL%/og.png">
+    <meta property="og:url" content="%SITE_URL%/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="%SITE_URL%/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>
+        // Тему ставим до первой отрисовки, чтобы страница не мигнула светлым. Подробнее: src/lib/theme.js
+        try {
+            var t = localStorage.getItem('theme');
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-    <div class="title">Creative Front - End Developer.</div> 
-    <div class="top">
-        <div class="left">
-            <div class="container">
-                Hello, i`m Ivan and I <div class="text"></div>
-            </div>
-            <div class="buttons">
-                <button id="first" onclick="scrollToContact()">Let`s talk</button>
-                <button onclick="openPDF()">Resume</button>
-            </div> 
-        </div>
-        <div class="avatar">
-            <img src="img/avatar.svg" alt="icon">
-        </div>
-    </div>
-    <div class="line"></div>
-    <div class="section">
-        <div class="name_section">About me</div>
-        <div class="content">As a developer, I strive to deliver to create beautiful, performant websites from stunning designs. 
-            I enjoy creating extremely visual and interactive experiences using any technology that will deliver the best results. 
-            With a background in project management and code testing, 
-            I work closely with design focused teams to build websites and microsites for companies and individuals. 
-            I have experience working and collaborating on product teams and leading engineering efforts.</div>
-    </div>
-    <div class="line"></div>
-    <div class="section">
-        <div class="name_section">Projects</div>
-        <div class="content" id="projects">
+    <a class="skip" href="#work">Skip to projects</a>
 
-            <div class="card" >
-                <div class="image" id="card1"></div>
-                <div class="card_title">Gallery</div>
-                <div class="info">Website for a gallery where you can find paintings from different eras and styles.</div>
-                <button onclick="window.location.href ='https://github.com/Che1enger/Gallery?tab=readme-ov-file'">Source</button>
+    <header class="hero" id="top" data-side="0">
+        <div class="hero__bar">
+            <a class="logo" href="#top" aria-label="Ivan Synenko" data-logo>ivan synenko</a>
+            <nav class="hero__nav" aria-label="Sections">
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="round-button" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#moon"></use></svg>
+            </button>
+        </div>
+
+        <div class="hero__stage">
+            <div class="hero__text">
+                <h1 class="display">I’m Ivan. I&nbsp;build interfaces you can play with.</h1>
+                <p class="hero__lead">Front-end developer in Tallinn, Estonia. This tower has four sides, and so does my work.</p>
+                <div class="hero__actions">
+                    <a class="button button--strong" href="#work">See my work</a>
+                    <a class="button button--glass" href="#contact">Let’s talk</a>
+                </div>
             </div>
-            <div class="card" >
-                <div class="image" id="card2"></div>
-                <div class="card_title">Photo editor</div>
-                <div class="info">A small application for photo color correction in the browser.</div>
-                <button onclick="window.location.href ='https://github.com/Che1enger/Lightroom_mini'">Source</button>
+            <div class="hero__tower" data-tower>
+                <canvas aria-hidden="true"></canvas>
             </div>
-            <div class="card" >
-                <div class="image" id="card3"></div>
-                <div class="card_title">Cinema app</div>
-                <div class="info">React-app for providing cinema network services.</div>
-                <button onclick="window.location.href ='https://github.com/Che1enger/Cinema-app'">Source</button>
+        </div>
+
+        <div class="hero__sheet">
+            <p class="role" data-role-text>
+                <strong>UI developer.</strong>
+                <span>I turn a design into a fast, precise interface, in React or in plain JavaScript.</span>
+            </p>
+            <div class="ring ring--roles" data-roles role="group" aria-label="My four roles. Choose one to turn the tower.">
+                <button type="button" style="--side: #fcba00" aria-pressed="true">UI developer</button>
+                <button type="button" style="--side: #0ac267" aria-pressed="false">UX/UI designer</button>
+                <button type="button" style="--side: #229cff" aria-pressed="false">QA tester</button>
+                <button type="button" style="--side: #f4511e" aria-pressed="false">Photographer</button>
             </div>
-            <div class="card" >
-                <div class="image" id="card4"></div>
-                <div class="card_title">ARZNI.eu</div>
-                <div class="info">Landing page for a dairy products company.</div>
-                <button onclick="window.location.href ='https://github.com/Che1enger/ARZNI'">Source</button>
-            </div>
-            <div class="card" >
-                <div class="image" id="card5"></div>
-                <div class="card_title">Tetris 3D</div>
-                <div class="info">This project is a 3D version of the classic game "Tetris", in which the game is played on a parallelepiped with four faces. To score points you will need to collect a line on all four sides ONE at a time!</div>
-                <button onclick="window.location.href ='https://github.com/Che1enger/tetris-tg-app'">Source</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="work" data-section>
+            <div class="section__head">
+                <h2 class="display">Every cover here works.</h2>
+                <p>Each one is a small version of the real project. Turn the tower, edit the photo, pick a seat.</p>
             </div>
 
-        </div>
-    </div>
-    <div class="line"></div>
-    <div class="section">
-        <div class="name_section">Contact me</div>
-        <div class="content" id="contact">
-            <a href="mailto:legex.ee@hotmail.com?">yasprimorki@gmail.com</a>
-            <div class="links">
-                <div class="link">
-                    <button onclick="window.open('https://github.com/Che1enger', '_blank')"><img src="./img/github.svg" alt="Git"></button>
-                    <div class="link_name">GitHub</div>
+            <article class="feature" data-towerloop data-mode="classic">
+                <div class="cover cover--towerloop">
+                    <div class="cover__canvas" data-tower tabindex="-1"><canvas aria-hidden="true"></canvas></div>
+                    <p class="logo logo--big" aria-hidden="true" data-logo>towerloop</p>
+                    <div class="cheer" data-cheer aria-live="polite"></div>
                 </div>
-                <div class="link">
-                    <button onclick="window.open('https://www.linkedin.com/in/ivan-synenko/', '_blank')"><img src="./img/linkedin.svg" id="linkedin" alt="linkedIn"></button>
-                    <div class="link_name">LinkedIn</div>
+
+                <div class="feature__info" data-panel="about">
+                    <h3 class="title title--big">Towerloop</h3>
+                    <p>A block puzzle on a tower with four sides. A row disappears only when you close it all the way around, so you have to keep every side in your head.</p>
+                    <p>It has its own rules engine, a 3D tower and online battles, and the same code runs in the browser and in iOS and Android apps.</p>
+                    <div class="modes" role="group" aria-label="Game modes">
+                        <button class="mode mode--classic" type="button" data-mode="classic" aria-pressed="true"><i data-art="classic"></i>Classic</button>
+                        <button class="mode mode--place" type="button" data-mode="place" aria-pressed="false"><i data-art="place"></i>Placement</button>
+                        <button class="mode mode--battle" type="button" data-mode="battle" aria-pressed="false"><i data-art="battle"></i>Battle</button>
+                    </div>
+                    <p class="modes__about" data-mode-about aria-live="polite">Pieces fall, and every ring makes them faster.</p>
+                    <div class="actions">
+                        <button class="button button--go" type="button" data-play hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#play"></use></svg>Play it here</button>
+                        <a class="button" href="https://tetris-two-rouge.vercel.app/" target="_blank" rel="noopener">Open the full game</a>
+                    </div>
+                    <p class="stack">JavaScript, React, Three.js, Node.js, Socket.IO, MongoDB, Capacitor</p>
+                    <p class="links">
+                        <a href="https://github.com/Che1enger/tetris" target="_blank" rel="noopener">Source code</a>
+                        <a href="https://github.com/Che1enger/tetris/releases/latest/download/towerloop.apk">Android APK</a>
+                    </p>
                 </div>
-                <div class="link">
-                    <button onclick="openTelegram()" target="_blank"><img src="./img/telegram.svg" id="tg" alt="tg"></button>
-                    <div class="link_name">Telegram</div>
+
+                <div class="feature__info play" data-panel="play" hidden>
+                    <div class="play__top">
+                        <p class="play__score"><output data-score>0</output><span>Score</span></p>
+                        <p class="play__next"><svg data-next viewBox="0 0 4 4" aria-hidden="true"></svg><span>Next</span></p>
+                        <button class="round-button round-button--stone" type="button" data-stop aria-label="Stop the game"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+                    </div>
+                    <div>
+                        <p class="play__ring"><span data-ring-text>Ring 0/44</span><span data-speed>Speed 1</span></p>
+                        <div class="ring" data-ring aria-hidden="true"></div>
+                    </div>
+                    <div class="pad" data-pad>
+                        <button class="button pad__left" type="button" data-act="left" aria-label="Left"><svg class="icon" aria-hidden="true"><use href="/icons.svg#left"></use></svg></button>
+                        <button class="button button--strong pad__rotate" type="button" data-act="rotate" aria-label="Rotate"><svg class="icon" aria-hidden="true"><use href="/icons.svg#rotate"></use></svg></button>
+                        <button class="button pad__right" type="button" data-act="right" aria-label="Right"><svg class="icon" aria-hidden="true"><use href="/icons.svg#right"></use></svg></button>
+                        <button class="button button--go pad__drop" type="button" data-act="drop"><svg class="icon" aria-hidden="true"><use href="/icons.svg#drop"></use></svg>Place</button>
+                    </div>
+                    <p class="play__hint" data-hint>Arrow keys move and rotate, the space bar places the piece. Push past the edge to reach the next side.</p>
                 </div>
-                <div class="link">
-                    <button onclick="window.open('https://www.instagram.com/che_le_nger/?theme=dark', '_blank')"><img src="./img/inst.svg" alt="Inst"></button>
-                    <div class="link_name">Instagram</div>
+            </article>
+
+            <div class="projects">
+                <article class="project">
+                    <div class="cover cover--editor" data-cover="editor">
+                        <div class="editor__photo"><img src="/img/editor.webp" width="1175" height="779" alt="An empty tiled underpass lit by ceiling lamps" loading="lazy" draggable="false"><i class="editor__warmth"></i></div>
+                        <div class="editor__panel">
+                            <div class="scale" data-scale>
+                                <p class="scale__row"><span data-name>Brightness</span><output data-value>0</output></p>
+                                <div class="scale__track"><i class="scale__fill"></i><i class="scale__pointer"></i><input type="range" min="-100" max="100" value="0" aria-label="Brightness"></div>
+                            </div>
+                            <div class="tools-row" role="group" aria-label="Tools">
+                                <button type="button" data-tool="brightness" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brightness"></use></svg>Brightness</button>
+                                <button type="button" data-tool="contrast" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#contrast"></use></svg>Contrast</button>
+                                <button type="button" data-tool="saturation" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#saturation"></use></svg>Saturation</button>
+                                <button type="button" data-tool="warmth" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#temperature"></use></svg>Warmth</button>
+                                <button type="button" data-tool="hue" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#hue"></use></svg>Hue</button>
+                            </div>
+                        </div>
+                        <label class="editor__open"><svg class="icon" aria-hidden="true"><use href="/icons.svg#image"></use></svg>Use your photo<input type="file" accept="image/*"></label>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="title">Photo editor</h3>
+                        <p>Colour correction in the browser: five sliders, six effects, a vignette and export. Plain JavaScript, no libraries.</p>
+                        <p class="stack">HTML, CSS, JavaScript</p>
+                        <p class="links">
+                            <a href="https://che1enger.github.io/Lightroom_mini/" target="_blank" rel="noopener">Open the editor</a>
+                            <a href="https://github.com/Che1enger/Lightroom_mini" target="_blank" rel="noopener">Source code</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="cover cover--gallery" data-cover="gallery">
+                        <div class="wall" data-wall></div>
+                        <div class="halls">
+                            <div class="segmented" role="group" aria-label="Halls" style="--count: 3; --index: 0">
+                                <button type="button" data-hall="renaissance" aria-pressed="true">Renaissance</button>
+                                <button type="button" data-hall="street" aria-pressed="false">Street</button>
+                                <button type="button" data-hall="architecture" aria-pressed="false">Architecture</button>
+                            </div>
+                            <button class="round-button round-button--paper" type="button" data-rehang aria-label="Rehang the pictures"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shuffle"></use></svg></button>
+                        </div>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="title">Gallery</h3>
+                        <p>An online gallery with three halls: Renaissance, street photography and architecture. The pictures hang in a new order on every visit.</p>
+                        <p class="stack">React, Framer Motion, Unsplash API</p>
+                        <p class="links"><a href="https://github.com/Che1enger/Gallery" target="_blank" rel="noopener">Source code</a></p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="cover cover--cinema" data-cover="cinema">
+                        <div class="screen">Screen 1</div>
+                        <div class="seats" data-seats role="group" aria-label="Seats"></div>
+                        <div class="ticket" data-ticket>
+                            <dl>
+                                <div><dt>Row</dt><dd data-row>5</dd></div>
+                                <div><dt>Seat</dt><dd data-seat>4</dd></div>
+                                <div><dt>Price</dt><dd data-price>€10</dd></div>
+                            </dl>
+                            <button class="button button--strong" type="button" data-buy>Buy ticket</button>
+                            <span class="callout" data-callout role="status"></span>
+                        </div>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="title">Cinema</h3>
+                        <p>A cinema website with a playbill, film pages, a snack shop and booking. Choose a seat and the ticket fills itself in.</p>
+                        <p class="stack">React, React Router</p>
+                        <p class="links"><a href="https://github.com/Che1enger/Cinema-app" target="_blank" rel="noopener">Source code</a></p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="cover cover--arzni" data-cover="arzni">
+                        <div class="product" data-product><img src="/img/arzni/yogurt.webp" width="660" height="738" alt="Arzni sour yogurt, 700 g" loading="lazy" draggable="false"></div>
+                        <div class="shelf" data-shelf role="group" aria-label="Products">
+                            <button type="button" data-img="ayran" data-alt="Arzni ayran" aria-pressed="false"><img src="/img/arzni/ayran.webp" alt="" loading="lazy">Ayran</button>
+                            <button type="button" data-img="yogurt" data-alt="Arzni sour yogurt, 700 g" aria-pressed="true"><img src="/img/arzni/yogurt.webp" alt="" loading="lazy">Yogurt</button>
+                            <button type="button" data-img="cheese" data-alt="Arzni white cheese, 800 g" aria-pressed="false"><img src="/img/arzni/cheese.webp" alt="" loading="lazy">Cheese</button>
+                            <button type="button" data-img="sour-cream" data-alt="Arzni sour cream, 800 g" aria-pressed="false"><img src="/img/arzni/sour-cream.webp" alt="" loading="lazy">Sour cream</button>
+                        </div>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="title">ARZNI</h3>
+                        <p>A landing page for a dairy brand. The products come first, and each one opens its nutrition facts.</p>
+                        <p class="stack">HTML, CSS, JavaScript</p>
+                        <p class="links">
+                            <a href="https://che1enger.github.io/ARZNI/" target="_blank" rel="noopener">Open the site</a>
+                            <a href="https://github.com/Che1enger/ARZNI" target="_blank" rel="noopener">Source code</a>
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--ink" id="experience" data-section>
+            <div class="section__head">
+                <h2 class="display">Row by row since 2020.</h2>
+                <p>Open a row to see what I did there.</p>
+            </div>
+            <div class="career" data-career>
+                <div class="career__tower" data-rows aria-hidden="true"></div>
+                <div class="career__list">
+                    <details name="career" open>
+                        <summary><span class="career__when">2023 to now</span><span class="career__what">Independent projects</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></summary>
+                        <div>
+                            <p>I build my own products and take on client work: first the ARZNI landing page, now Towerloop with its online battles and mobile apps.</p>
+                        </div>
+                    </details>
+                    <details name="career">
+                        <summary><span class="career__when">2021 to 2025</span><span class="career__what">BSc in Computer Science</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></summary>
+                        <div>
+                            <p>Pryazovskyi State Technical University, Mariupol. Data structures, algorithms, web development, artificial intelligence and user interface design.</p>
+                        </div>
+                    </details>
+                    <details name="career">
+                        <summary><span class="career__when">2021 to 2023</span><span class="career__what">React developer, Mobidev</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></summary>
+                        <div>
+                            <p>In a team of five I built and supported React apps for a SaaS company with more than 10,000 active users.</p>
+                            <ul>
+                                <li>Cut the core app’s load time by 30%.</li>
+                                <li>Managed shared state with Redux across more than 100 components.</li>
+                                <li>Covered over 80% of the key components with unit tests.</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details name="career">
+                        <summary><span class="career__when">2020 to 2021</span><span class="career__what">Freelance front-end developer</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg></summary>
+                        <div>
+                            <p>More than 50 responsive websites and web apps for clients in different fields, with an average Google PageSpeed score of 93.</p>
+                        </div>
+                    </details>
                 </div>
             </div>
+        </section>
+
+        <section class="section" id="about" data-section>
+            <div class="about">
+                <div class="portrait" data-portrait>
+                    <div class="portrait__eyes"><img class="portrait__iris" src="/img/iris.webp" alt="" width="112" height="112"><img class="portrait__iris portrait__iris--right" src="/img/iris.webp" alt="" width="112" height="112"></div>
+                    <img class="portrait__face" src="/img/avatar.webp" width="720" height="720" alt="A cartoon portrait of Ivan in a black hoodie" loading="lazy" draggable="false">
+                </div>
+                <div class="about__text">
+                    <h2 class="display">Design in, working website out.</h2>
+                    <p>I like taking a strong design and making it fast, precise and pleasant to touch. The best projects are the visual ones, where there is something to press, drag or discover.</p>
+                    <p>I also have a background in project management and software testing. It helps me work closely with designers, keep a team moving and catch problems before users do.</p>
+                    <a class="button button--fit" href="/ivan-synenko-cv.pdf" target="_blank"><svg class="icon" aria-hidden="true"><use href="/icons.svg#document"></use></svg>Open my CV</a>
+                </div>
+            </div>
+
+            <div class="tools">
+                <h3 class="title">What I work with</h3>
+                <div class="tools__grid" data-tools></div>
+                <p class="tools__used" data-tools-used aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="contact" id="contact" data-section>
+            <h2 class="display">Let’s talk.</h2>
+            <p>Write to me about a project, a job or an idea.</p>
+            <div class="contact__mail">
+                <a class="button button--strong" href="mailto:yasprimorki@gmail.com">yasprimorki@gmail.com</a>
+                <button class="button button--glass" type="button" data-copy="yasprimorki@gmail.com" aria-label="Copy the email address"><svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"></use></svg><span class="callout" data-callout role="status"></span></button>
+            </div>
+            <ul class="contact__links">
+                <li><a href="https://github.com/Che1enger" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/icons.svg#github"></use></svg>GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/ivan-synenko/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/icons.svg#linkedin"></use></svg>LinkedIn</a></li>
+                <li><a href="tg://user?id=896074229"><svg class="icon" aria-hidden="true"><use href="/icons.svg#telegram"></use></svg>Telegram</a></li>
+                <li><a href="https://www.instagram.com/che_le_nger/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/icons.svg#instagram"></use></svg>Instagram</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <nav class="dock" data-dock aria-label="Page sections">
+        <div class="dock__scale" data-dock-scale aria-hidden="true"><i class="scale__fill"></i><i class="scale__pointer"></i></div>
+        <div class="dock__tabs">
+            <a href="#work"><i><svg class="icon" aria-hidden="true"><use href="/icons.svg#tower"></use></svg></i>Work</a>
+            <a href="#experience"><i><svg class="icon" aria-hidden="true"><use href="/icons.svg#layers"></use></svg></i>Experience</a>
+            <a href="#about"><i><svg class="icon" aria-hidden="true"><use href="/icons.svg#person"></use></svg></i>About</a>
+            <a href="#contact"><i><svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg></i>Contact</a>
         </div>
-    </div>
+    </nav>
 </body>
-<script src="app.js"></script>
 </html>

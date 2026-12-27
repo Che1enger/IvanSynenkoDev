@@ -1,0 +1,336 @@
+/* Первый экран: сцена цвета выбранной грани, снизу бумажная шторка с кольцом */
+.hero {
+    --stage: var(--sun);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--stage);
+    color: var(--black);
+    transition: background-color 0.45s;
+    --focus: var(--black);
+}
+
+.hero[data-side='1'] {
+    --stage: var(--go);
+}
+
+.hero[data-side='2'] {
+    --stage: var(--sky);
+}
+
+.hero[data-side='3'] {
+    --stage: var(--rust);
+}
+
+.hero :focus-visible {
+    outline-color: var(--black);
+}
+
+.hero__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 34px);
+    width: 100%;
+    max-width: calc(var(--wide) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 22px var(--gutter) 0;
+}
+
+.hero__bar .logo {
+    margin-right: auto;
+}
+
+.hero__nav {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 34px);
+    font-weight: 600;
+}
+
+.hero__nav a {
+    padding: 10px 0;
+    text-decoration: none;
+}
+
+.hero__nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.hero__stage {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    max-width: calc(var(--wide) + var(--gutter) * 2);
+    min-height: 420px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.hero__text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 24px;
+    padding-block: 32px;
+}
+
+.hero__text .display {
+    font-size: clamp(2.6rem, min(5.6vw, 9.4vh), 5.5rem);
+}
+
+.hero__lead {
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.4;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.hero__tower {
+    position: absolute;
+    inset: -44px 0 4px 50%;
+}
+
+.hero__tower > * {
+    width: 100%;
+    height: 100%;
+}
+
+.hero__tower canvas {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.hero__tower canvas:active {
+    cursor: grabbing;
+}
+
+.hero__sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 20px clamp(28px, 5vw, 80px);
+    padding: 30px max(var(--gutter), calc(50vw - var(--wide) / 2)) 28px;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.hero__sheet :focus-visible {
+    outline-color: var(--ink);
+}
+
+.role {
+    min-height: 4.4em;
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.role strong {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+}
+
+/* Кольцо ролей: каждую грань можно нажать, а указатель — вести */
+.ring--roles {
+    padding-top: 12px;
+    touch-action: pan-y;
+}
+
+.ring--roles button {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 4px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ring--roles button::before {
+    display: block;
+    height: 22px;
+    margin-bottom: 13px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(50% / 11 - 1px), var(--tick) 0 calc(50% / 11 + 1px), transparent 0 calc(100% / 11));
+    box-shadow: 0 4px 0 -1px var(--paper), 0 7px 0 -1px var(--side);
+    content: '';
+}
+
+.ring--roles button[aria-pressed='true'] {
+    color: var(--ink);
+}
+
+.ring--roles button[aria-pressed='true']::before {
+    background: var(--side);
+}
+
+.ring--roles .ring__pointer {
+    top: 0;
+}
+
+@media (max-width: 860px) {
+    .hero__nav {
+        display: none;
+    }
+
+    .hero__stage {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+    }
+
+    .hero__text {
+        gap: 14px;
+        padding-block: 26px 0;
+    }
+
+    .hero__text .display {
+        font-size: clamp(2.05rem, 9.6vw, 3.4rem);
+    }
+
+    .hero__lead {
+        font-size: 1.05rem;
+    }
+
+    .hero__actions {
+        order: 1;
+    }
+
+    .hero__tower {
+        position: relative;
+        flex: 1;
+        inset: auto;
+        min-height: 290px;
+        margin: 4px calc(var(--gutter) * -1) 2px;
+    }
+
+    .hero__tower > * {
+        position: absolute;
+        inset: 0;
+    }
+
+    .hero__sheet {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-block: 22px 20px;
+    }
+
+    .hero__sheet .role {
+        order: 1;
+        min-height: 5.8em;
+        font-size: 1rem;
+    }
+
+    .role strong {
+        font-size: 1.2rem;
+    }
+
+    .ring--roles button {
+        font-size: clamp(0.7rem, 3.05vw, 0.95rem);
+        letter-spacing: -0.03em;
+    }
+}
+
+/* Нижняя панель появляется, когда первый экран пройден */
+.dock {
+    position: fixed;
+    z-index: 20;
+    bottom: calc(14px + var(--safe-bottom));
+    left: 50%;
+    width: min(430px, calc(100vw - 24px));
+    padding: 0 16px 8px;
+    border-radius: 24px;
+    background: var(--raised);
+    box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, 0);
+    transition: transform 0.32s cubic-bezier(0.2, 0.85, 0.25, 1), visibility 0.32s;
+}
+
+.dock:not(.is-shown),
+.has-game .dock {
+    visibility: hidden;
+    transform: translate(-50%, 140%);
+}
+
+.dock__scale {
+    --from: 0;
+    --p: 0;
+    margin: 18px 4px 8px;
+    height: 9px;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.dock__scale::before {
+    position: absolute;
+    inset: -18px -14px -6px;
+    content: '';
+}
+
+.dock__scale .scale__fill {
+    inset-block: -1px;
+}
+
+.dock__scale .scale__pointer {
+    border-top-color: var(--ink);
+}
+
+.dock__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.dock__tabs a {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 2px 0;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.dock__tabs i {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 32px;
+    border-radius: 11px;
+    transition: background-color 0.15s, transform 0.12s;
+}
+
+.dock__tabs a:active i {
+    transform: scale(0.92);
+}
+
+.dock__tabs a[aria-current] {
+    color: var(--ink);
+}
+
+.dock__tabs a[aria-current] i {
+    background: var(--sun);
+    color: var(--black);
+}

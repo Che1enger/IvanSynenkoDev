@@ -1,0 +1,37 @@
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '@fontsource-variable/aleo/wght.css';
+import './styles/base.css';
+import './styles/hero.css';
+import './styles/work.css';
+import './styles/about.css';
+
+import { mountCareer } from './career.js';
+import { mountContact } from './contact.js';
+import { mountArzni } from './covers/arzni.js';
+import { mountCinema } from './covers/cinema.js';
+import { mountEditor } from './covers/editor.js';
+import { mountGallery } from './covers/gallery.js';
+import { mountTowerloop } from './covers/towerloop.js';
+import { mountDock } from './dock.js';
+import { mountHero } from './hero.js';
+import { mountLogos } from './lib/logo.js';
+import { mountTheme } from './lib/theme.js';
+import { mountPortrait } from './portrait.js';
+import { mountTools } from './tools.js';
+
+const $ = selector => document.querySelector(selector);
+
+mountLogos();
+mountTheme($('[data-theme-toggle]'));
+mountHero($('.hero'));
+mountDock($('[data-dock]'));
+mountTowerloop($('[data-towerloop]'));
+mountEditor($('[data-cover="editor"]'));
+mountGallery($('[data-cover="gallery"]'));
+mountCinema($('[data-cover="cinema"]'));
+mountArzni($('[data-cover="arzni"]'));
+mountCareer($('[data-career]'));
+mountPortrait($('[data-portrait]'));
+mountTools($('[data-tools]'), $('[data-tools-used]'));
+mountContact($('#contact'));
