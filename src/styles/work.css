@@ -945,3 +945,11 @@
         padding-left: 20px;
     }
 }
+
+@media (max-width: 380px) {
+    .editor__bar {
+        right: 8px;
+        left: 8px;
+        gap: 2px;
+    }
+}
