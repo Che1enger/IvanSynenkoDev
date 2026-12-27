@@ -250,10 +250,12 @@
     max-width: 54ch;
 }
 
-/* Фоторедактор */
+/* Фоторедактор: тот же вид, что у самого приложения */
 .cover--editor {
     --tick: #5c5c57;
     --ink: #f0f1eb;
+    --raised: #242423;
+    --soft: #a6a69e;
     display: flex;
     flex-direction: column;
     background: var(--black);
@@ -261,8 +263,13 @@
 }
 
 .cover--editor :focus-visible,
-.cover--editor .scale__track:focus-within {
+.cover--editor .scale__track:has(:focus-visible) {
     outline-color: var(--ink);
+}
+
+.cover--editor button:disabled {
+    cursor: default;
+    opacity: 0.45;
 }
 
 .editor__photo {
@@ -274,7 +281,7 @@
     touch-action: pan-y;
 }
 
-.editor__photo img {
+.editor__photo :is(img, canvas) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -282,54 +289,46 @@
     user-select: none;
 }
 
-/* Тёплый или холодный свет поверх снимка */
-.editor__warmth {
-    position: absolute;
-    inset: 0;
-    background: #ff8a1f;
-    mix-blend-mode: soft-light;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.editor__panel {
-    padding: 16px 20px 12px;
-}
-
-.tools-row {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    margin: 20px -10px 0;
-}
-
-.tools-row button {
-    display: grid;
-    justify-items: center;
-    gap: 5px;
-    min-width: 0;
-    padding: 8px 0;
-    border-radius: 10px;
-    color: #a6a69e;
-    font-size: 0.78rem;
-    font-weight: 550;
-}
-
-.tools-row button[aria-pressed='true'] {
-    color: var(--sun);
-}
-
-.editor__open {
+.editor__bar {
     position: absolute;
     top: 14px;
     right: 14px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.editor__bar > * {
+    pointer-events: auto;
+}
+
+.editor__bar .round-button {
+    width: 40px;
+    height: 40px;
+    background: rgba(18, 18, 18, 0.78);
+    color: var(--ink);
+}
+
+.editor__bar .icon {
+    width: 21px;
+    height: 21px;
+}
+
+.editor__open {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 15px 9px 11px;
-    border-radius: 22px;
+    min-height: 40px;
+    margin-left: auto;
+    padding: 6px 15px 6px 11px;
+    border-radius: 20px;
     background: rgba(18, 18, 18, 0.78);
     font-size: 0.92rem;
     font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -349,9 +348,264 @@
     opacity: 0;
 }
 
-.editor__open .icon {
-    width: 21px;
-    height: 21px;
+/* Кривая поверх снимка */
+.curve {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    overflow: visible;
+    border-radius: 6px;
+    background: rgba(18, 18, 18, 0.34);
+    cursor: crosshair;
+    touch-action: none;
+    transform: translateX(-50%);
+}
+
+.curve path {
+    pointer-events: none;
+}
+
+.curve__hill {
+    opacity: 0.3;
+}
+
+.curve__grid,
+.curve__shade,
+.curve__line {
+    fill: none;
+}
+
+.curve__grid {
+    stroke: rgba(240, 241, 235, 0.3);
+}
+
+.curve__shade {
+    stroke: rgba(18, 18, 18, 0.55);
+    stroke-width: 6;
+}
+
+.curve__line {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.curve__point {
+    stroke-width: 2.5;
+    cursor: grab;
+    outline: none; /* точка в фокусе и так крупнее и залита */
+}
+
+/* Нижняя панель: шкала, инструменты, разделы */
+.editor__panel {
+    padding: 16px 20px 10px;
+}
+
+.editor__strip {
+    height: 58px;
+}
+
+.editor__strip [data-reset] {
+    justify-self: end;
+    margin: -6px -8px;
+    padding: 6px 8px;
+    color: var(--soft);
+    font: inherit;
+}
+
+.editor__strip [data-reset]:hover {
+    color: var(--ink);
+}
+
+.editor__hint {
+    color: var(--soft);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.params:has(button) {
+    display: flex;
+    gap: 4px;
+    margin: -6px -7px;
+}
+
+.params button {
+    padding: 6px 7px;
+    color: var(--soft);
+    font: inherit;
+}
+
+.params button[aria-pressed='true'] {
+    color: var(--sun);
+}
+
+.scale__track--paint {
+    border-radius: 2px;
+}
+
+.scale__track--paint .scale__fill {
+    display: none;
+}
+
+.chips,
+.tools-row,
+.editor__tabs {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.chips {
+    gap: 6px;
+    margin: 4px -20px 0;
+    padding: 2px 20px;
+}
+
+.chips button {
+    flex: none;
+    min-height: 32px;
+    padding: 3px 13px;
+    border-radius: 16px;
+    background: var(--raised);
+    font-size: 0.82rem;
+    font-weight: 550;
+}
+
+.chips button:hover {
+    background: #373735;
+}
+
+.tools-row {
+    height: 72px;
+    margin: 0 -20px;
+    padding: 0 10px;
+}
+
+/* Место по краям делят пополам: короткий ряд стоит по центру, длинный начинается слева */
+.tools-row::before,
+.tools-row::after,
+.editor__tabs::before,
+.editor__tabs::after {
+    flex: 1 0 0;
+    content: '';
+}
+
+.tools-row button {
+    display: grid;
+    flex: none;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    min-width: 72px;
+    padding: 6px 5px;
+    border-radius: 10px;
+    color: var(--soft);
+    font-size: 0.78rem;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.tools-row button:focus-visible,
+.editor__tabs button:focus-visible,
+.chips button:focus-visible {
+    outline-offset: -3px;
+}
+
+.tools-row button[aria-pressed='true'] {
+    color: var(--sun);
+}
+
+.tool__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 24px;
+}
+
+.tool__art.is-changed::after {
+    position: absolute;
+    top: -3px;
+    right: -8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sun);
+    content: '';
+}
+
+.swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+}
+
+.tools-row button[aria-pressed='true'] .swatch {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.tools-row button:has(.look) {
+    gap: 4px;
+    min-width: 62px;
+    padding-block: 0;
+    line-height: 1.3;
+}
+
+.tool__art:has(.look) {
+    height: 48px;
+}
+
+.look {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--raised);
+}
+
+.tools-row button[aria-pressed='true'] .look {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+}
+
+.editor__tabs {
+    gap: 2px;
+    margin: 6px -20px 0;
+    padding: 0 14px;
+}
+
+.editor__tabs button {
+    position: relative;
+    flex: none;
+    min-height: 38px;
+    padding: 4px 15px;
+    border-radius: 12px;
+    color: var(--soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.editor__tabs button[aria-pressed='true'] {
+    background: #2d2d2b;
+    color: var(--ink);
+}
+
+.editor__tabs .is-changed::after {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sun);
+    content: '';
+}
+
+.is-plain :is(.editor__panel, .editor__bar) {
+    display: none;
 }
 
 /* Галерея: стена, пол и рамы */
@@ -664,6 +918,10 @@
 
     .project .cover {
         height: 440px;
+    }
+
+    .project .cover--editor {
+        height: 500px;
     }
 
     .actions .button {

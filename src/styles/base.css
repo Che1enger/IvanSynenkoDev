@@ -384,7 +384,7 @@ a.logo:hover span:nth-child(3n) {
     touch-action: pan-y;
 }
 
-.scale__track:focus-within {
+.scale__track:has(:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: 8px;
     border-radius: 2px;

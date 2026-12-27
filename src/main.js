@@ -10,11 +10,11 @@ import { mountCareer } from './career.js';
 import { mountContact } from './contact.js';
 import { mountArzni } from './covers/arzni.js';
 import { mountCinema } from './covers/cinema.js';
-import { mountEditor } from './covers/editor.js';
 import { mountGallery } from './covers/gallery.js';
 import { mountTowerloop } from './covers/towerloop.js';
 import { mountDock } from './dock.js';
 import { mountHero } from './hero.js';
+import { whenNear } from './lib/dom.js';
 import { mountLogos } from './lib/logo.js';
 import { mountTheme } from './lib/theme.js';
 import { mountPortrait } from './portrait.js';
@@ -27,7 +27,17 @@ mountTheme($('[data-theme-toggle]'));
 mountHero($('.hero'));
 mountDock($('[data-dock]'));
 mountTowerloop($('[data-towerloop]'));
-mountEditor($('[data-cover="editor"]'));
+const editor = $('[data-cover="editor"]');
+whenNear(editor, async () => {
+    try {
+        const { mountEditor } = await import('./covers/editor.js');
+        await mountEditor(editor);
+    } catch (error) {
+        // Без WebGL 2 править нечем: остаётся сам снимок.
+        console.error(error);
+        editor.classList.add('is-plain');
+    }
+});
 mountGallery($('[data-cover="gallery"]'));
 mountCinema($('[data-cover="cinema"]'));
 mountArzni($('[data-cover="arzni"]'));

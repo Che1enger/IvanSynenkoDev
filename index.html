@@ -129,26 +129,44 @@
             <div class="projects">
                 <article class="project">
                     <div class="cover cover--editor" data-cover="editor">
-                        <div class="editor__photo"><img src="/img/editor.webp" width="1175" height="779" alt="An empty tiled underpass lit by ceiling lamps" loading="lazy" draggable="false"><i class="editor__warmth"></i></div>
+                        <div class="editor__photo">
+                            <img src="/img/editor.webp" width="1175" height="779" alt="An empty tiled underpass lit by ceiling lamps" loading="lazy" draggable="false">
+                            <svg class="curve" hidden></svg>
+                        </div>
+                        <div class="editor__bar">
+                            <button class="round-button" type="button" data-undo aria-label="Undo" disabled><svg class="icon" aria-hidden="true"><use href="/icons.svg#undo"></use></svg></button>
+                            <button class="round-button" type="button" data-redo aria-label="Redo" disabled><svg class="icon" aria-hidden="true"><use href="/icons.svg#redo"></use></svg></button>
+                            <button class="round-button" type="button" data-compare aria-label="Hold to see the original" disabled><svg class="icon" aria-hidden="true"><use href="/icons.svg#compare"></use></svg></button>
+                            <label class="editor__open"><svg class="icon" aria-hidden="true"><use href="/icons.svg#image"></use></svg><span>Use your photo</span><input type="file" accept="image/*"></label>
+                        </div>
                         <div class="editor__panel">
-                            <div class="scale" data-scale>
-                                <p class="scale__row"><span data-name>Brightness</span><output data-value>0</output></p>
+                            <div class="editor__strip">
+                                <p class="scale__row"><span class="params" data-name>Brightness</span><output data-value>0</output><button type="button" data-reset hidden>Reset</button></p>
                                 <div class="scale__track"><i class="scale__fill"></i><i class="scale__pointer"></i><input type="range" min="-100" max="100" value="0" aria-label="Brightness"></div>
+                                <div class="chips" role="group" aria-label="Ready curves" data-presets hidden></div>
+                                <p class="editor__hint" data-hint hidden>Pick a look. You can change its strength and keep editing on top.</p>
                             </div>
-                            <div class="tools-row" role="group" aria-label="Tools">
-                                <button type="button" data-tool="brightness" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brightness"></use></svg>Brightness</button>
-                                <button type="button" data-tool="contrast" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#contrast"></use></svg>Contrast</button>
-                                <button type="button" data-tool="saturation" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#saturation"></use></svg>Saturation</button>
-                                <button type="button" data-tool="warmth" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#temperature"></use></svg>Warmth</button>
-                                <button type="button" data-tool="hue" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#hue"></use></svg>Hue</button>
+                            <div class="tools-row" role="group" aria-label="Tools" data-tools>
+                                <button type="button" aria-pressed="true"><span class="tool__art"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brightness"></use></svg></span>Brightness</button>
+                                <button type="button" aria-pressed="false"><span class="tool__art"><svg class="icon" aria-hidden="true"><use href="/icons.svg#contrast"></use></svg></span>Contrast</button>
+                                <button type="button" aria-pressed="false"><span class="tool__art"><svg class="icon" aria-hidden="true"><use href="/icons.svg#saturation"></use></svg></span>Saturation</button>
+                                <button type="button" aria-pressed="false"><span class="tool__art"><svg class="icon" aria-hidden="true"><use href="/icons.svg#temperature"></use></svg></span>Warmth</button>
+                                <button type="button" aria-pressed="false"><span class="tool__art"><svg class="icon" aria-hidden="true"><use href="/icons.svg#hue"></use></svg></span>Hue</button>
+                            </div>
+                            <div class="editor__tabs" role="group" aria-label="Sections">
+                                <button type="button" data-tab="looks" aria-pressed="false">Looks</button>
+                                <button type="button" data-tab="adjust" aria-pressed="true">Adjust</button>
+                                <button type="button" data-tab="curves" aria-pressed="false">Curves</button>
+                                <button type="button" data-tab="colour" aria-pressed="false">Colour</button>
+                                <button type="button" data-tab="toning" aria-pressed="false">Toning</button>
+                                <button type="button" data-tab="effects" aria-pressed="false">Effects</button>
                             </div>
                         </div>
-                        <label class="editor__open"><svg class="icon" aria-hidden="true"><use href="/icons.svg#image"></use></svg>Use your photo<input type="file" accept="image/*"></label>
                     </div>
                     <div class="project__info">
                         <h3 class="title">Photo editor</h3>
-                        <p>Colour correction in the browser: five sliders, six effects, a vignette and export. Plain JavaScript, no libraries.</p>
-                        <p class="stack">HTML, CSS, JavaScript</p>
+                        <p>Looks, curves, a colour mixer, selective points, crop and export in full size. Photos are processed on your graphics card and never leave the device.</p>
+                        <p class="stack">React, TypeScript, WebGL 2, Vite</p>
                         <p class="links">
                             <a href="https://che1enger.github.io/Lightroom_mini/" target="_blank" rel="noopener">Open the editor</a>
                             <a href="https://github.com/Che1enger/Lightroom_mini" target="_blank" rel="noopener">Source code</a>
