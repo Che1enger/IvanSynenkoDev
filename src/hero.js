@@ -8,7 +8,7 @@ const WAVE_STEP = 0.028;
 const SIDES = 4;
 
 const ROLES = [
-    ['UI developer.', 'I turn a design into a fast, precise interface, in React or in plain JavaScript.'],
+    ['Software engineer.', 'I build web apps from the interface to the server: React in front, Node.js behind it.'],
     ['UX/UI designer.', 'I work side by side with design teams, and I draw the screens for my own products.'],
     ['QA tester.', 'I know how things break. Unit tests and a tester’s habits come with every build.'],
     ['Photographer.', 'Photos trained my eye for light, colour and framing. I use that on every page.'],

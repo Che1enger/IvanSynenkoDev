@@ -149,6 +149,7 @@
 
 /* Кольцо ролей: каждую грань можно нажать, а указатель — вести */
 .ring--roles {
+    align-items: flex-start; /* длинная роль занимает две строки, а деления остаются на одной высоте */
     padding-top: 12px;
     touch-action: pan-y;
 }
@@ -161,8 +162,8 @@
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: -0.01em;
+    line-height: 1.2;
     text-align: left;
-    white-space: nowrap;
 }
 
 .ring--roles button::before {
