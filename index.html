@@ -75,7 +75,7 @@
         <section class="section" id="work" data-section>
             <div class="section__head">
                 <h2 class="display">Every cover here works.</h2>
-                <p>Each one is a small version of the real project. Turn the tower, edit the photo, pick a seat.</p>
+                <p>Each one is a small version of the real project. Turn the tower, write a note, edit the photo, pick a seat.</p>
             </div>
 
             <article class="feature" data-towerloop data-mode="classic">
@@ -127,6 +127,35 @@
             </article>
 
             <div class="projects">
+                <article class="project project--wide">
+                    <div class="cover cover--konspekt" data-cover="konspekt">
+                        <div class="sheet" data-sheet="cornell">
+                            <svg class="sheet__lines" data-lines aria-hidden="true"></svg>
+                            <p class="sheet__title" data-title spellcheck="false">The cell</p>
+                            <p class="sheet__cue" data-cue spellcheck="false">Membrane</p>
+                            <p class="sheet__note" data-note spellcheck="false">A thin wall that lets some things in and keeps the rest out.</p>
+                            <p class="sheet__cue" data-cue spellcheck="false">Nucleus</p>
+                            <p class="sheet__note" data-note spellcheck="false">Holds the DNA, packed into chromosomes.</p>
+                            <p class="sheet__cue" data-cue spellcheck="false">Ribosomes</p>
+                            <p class="sheet__note" data-note spellcheck="false">Read copies of the genes and build proteins from them.</p>
+                            <p class="sheet__cue" data-cue spellcheck="false">Summary</p>
+                            <p class="sheet__note" data-note spellcheck="false">Every part has one job, and the cell lives while all of them work.</p>
+                        </div>
+                        <div class="segmented" role="group" aria-label="Note-taking methods" style="--count: 3; --index: 0">
+                            <button type="button" data-method="cornell" aria-pressed="true">Cornell</button>
+                            <button type="button" data-method="outline" aria-pressed="false">Outline</button>
+                            <button type="button" data-method="map" aria-pressed="false">Mind map</button>
+                        </div>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="title title--big">Konspekt</h3>
+                        <p>An app for university notes. Write on the sheet, then pick another method: the same text rearranges itself. In the mind map, drag a topic and its line follows.</p>
+                        <p>The full app has 21 templates on real A4 pages, tables, formulas and pictures that text wraps around. It works offline, on a phone and an iPad too, and exports to PDF, Word and Google Docs.</p>
+                        <p class="stack">React, TypeScript, Tiptap, KaTeX, Vite</p>
+                        <p class="links"><a href="https://konspekt-orcin.vercel.app/" target="_blank" rel="noopener">Open Konspekt</a></p>
+                    </div>
+                </article>
+
                 <article class="project">
                     <div class="cover cover--editor" data-cover="editor">
                         <div class="editor__photo">

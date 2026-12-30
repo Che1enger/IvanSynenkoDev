@@ -2,6 +2,7 @@ import { press } from './lib/dom.js';
 
 const PLACES = {
     towerloop: '<a href="#work">Towerloop</a>',
+    konspekt: '<a href="#work">Konspekt</a>',
     editor: '<a href="#work">Photo editor</a>',
     gallery: '<a href="#work">Gallery</a>',
     cinema: '<a href="#work">Cinema</a>',
@@ -9,23 +10,23 @@ const PLACES = {
     mobidev: '<a href="#experience">Mobidev</a>',
     freelance: '<a href="#experience">freelance work</a>',
 };
-const { towerloop, editor, gallery, cinema, arzni, mobidev, freelance } = PLACES;
+const { towerloop, konspekt, editor, gallery, cinema, arzni, mobidev, freelance } = PLACES;
 
 /** [значок, название, где использовал] */
 const TOOLS = [
-    ['react', 'React', [towerloop, editor, gallery, cinema, mobidev]],
+    ['react', 'React', [towerloop, konspekt, editor, gallery, cinema, mobidev]],
     ['javascript', 'JavaScript', [towerloop, gallery, arzni]],
-    ['typescript', 'TypeScript', [editor, cinema, freelance]],
+    ['typescript', 'TypeScript', [konspekt, editor, cinema, freelance]],
     ['redux', 'Redux', [mobidev]],
     ['threedotjs', 'Three.js', [towerloop, 'and the tower on this page']],
     ['html5', 'HTML', [arzni, 'and this page']],
-    ['css', 'CSS', [editor, cinema, arzni, 'and this page']],
+    ['css', 'CSS', [konspekt, editor, cinema, arzni, 'and this page']],
     ['sass', 'SCSS', []],
     ['nodedotjs', 'Node.js', [towerloop]],
     ['socketdotio', 'Socket.IO', [towerloop]],
     ['mongodb', 'MongoDB', [towerloop]],
     ['capacitor', 'Capacitor', [towerloop]],
-    ['vite', 'Vite', [towerloop, editor, cinema, 'and this page']],
+    ['vite', 'Vite', [towerloop, konspekt, editor, cinema, 'and this page']],
     ['github', 'GitHub', [towerloop, 'where every build is tested by GitHub Actions']],
     ['python', 'Python', []],
     ['php', 'PHP', []],

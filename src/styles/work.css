@@ -250,6 +250,233 @@
     max-width: 54ch;
 }
 
+/* Konspekt: лист, на котором один и тот же текст стоит тремя способами. Карточка во всю ширину, обложка справа */
+.project--wide {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+}
+
+.project--wide .cover {
+    order: 1;
+    height: clamp(500px, 38vw, 540px);
+}
+
+.project--wide .project__info {
+    gap: 14px;
+    padding-top: 0;
+}
+
+.cover--konspekt {
+    --topic-1: var(--sun);
+    --topic-2: var(--go);
+    --topic-3: #229cff;
+    --topic-4: #d9d9d2;
+    --well: rgba(18, 18, 18, 0.12);
+    --thumb: #fff;
+    --ink: #121212;
+    --muted: #40212f;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 28px 28px 16px;
+    background: #fe8fd1;
+}
+
+.sheet {
+    --gap: clamp(20px, 3vw, 40px);
+    position: relative;
+    display: grid;
+    overflow: hidden auto;
+    align-content: start;
+    padding: clamp(18px, 2.2vw, 30px) clamp(18px, 2.8vw, 38px);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: 0 10px 20px -10px rgba(18, 18, 18, 0.45);
+    line-height: 1.4;
+    scrollbar-width: none;
+}
+
+.sheet > p {
+    position: relative;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sheet > p:empty::before {
+    content: '\200b';
+}
+
+.sheet > p:focus-visible {
+    outline-offset: 4px;
+}
+
+.sheet:not([data-sheet='map']) > p {
+    cursor: text;
+}
+
+.sheet > .sheet__title {
+    margin-bottom: 0.4em;
+    font-family: var(--display);
+    font-size: 1.9rem;
+    font-weight: 320;
+    line-height: 1.15;
+}
+
+.sheet__cue {
+    font-weight: 700;
+}
+
+.sheet__lines {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 3.5;
+}
+
+.sheet__lines path {
+    stroke-dasharray: 1;
+}
+
+/* Корнелл: слева опорные слова, справа записи, итог внизу. Допишешь заметку — итог съедет ниже */
+[data-sheet='cornell'] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    align-content: stretch;
+    column-gap: var(--gap);
+}
+
+[data-sheet='cornell'] > :is(.sheet__title, .sheet__cue:nth-of-type(8), .sheet__note:nth-of-type(9)) {
+    grid-column: 1 / -1;
+}
+
+[data-sheet='cornell'] > .sheet__cue,
+[data-sheet='cornell'] > .sheet__note {
+    padding-block: 6px;
+}
+
+[data-sheet='cornell']::before {
+    position: absolute;
+    grid-area: 2 / 2 / 6 / 3;
+    inset: 0 auto 0 calc(var(--gap) / -2 - 1px);
+    width: 2px;
+    background: var(--sun);
+    content: '';
+}
+
+[data-sheet='cornell'] > .sheet__cue:nth-of-type(8) {
+    align-self: end;
+    margin-top: 12px;
+    padding-block: 12px 0;
+    border-top: 2px solid var(--sun);
+    border-radius: 0;
+    background: #fff;
+}
+
+[data-sheet='cornell'] > .sheet__note:nth-of-type(9) {
+    padding-block: 0;
+}
+
+/* План: темы с номерами, заметки с отступом под ними */
+[data-sheet='outline'] {
+    counter-reset: topic;
+}
+
+[data-sheet='outline'] > .sheet__cue {
+    margin-top: 0.55em;
+    padding-left: 1.6em;
+    counter-increment: topic;
+}
+
+[data-sheet='outline'] > .sheet__cue::before {
+    position: absolute;
+    left: 0;
+    content: counter(topic) '.';
+}
+
+[data-sheet='outline'] > .sheet__note {
+    padding-left: 1.6em;
+}
+
+/* Mind map: места тем и линии к ним считает konspekt.js */
+[data-sheet='map'] {
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+[data-sheet='map'] > .sheet__lines {
+    display: block;
+}
+
+[data-sheet='map'] > p {
+    position: absolute;
+    text-align: center;
+}
+
+[data-sheet='map'] > .sheet__title {
+    inset: 0;
+    width: fit-content;
+    z-index: 1;
+    max-width: 60%;
+    height: fit-content;
+    margin: auto;
+    padding: 8px 20px 11px;
+    border-radius: var(--radius-key);
+    background: var(--black);
+    color: var(--white);
+}
+
+[data-sheet='map'] > .sheet__cue {
+    z-index: 2;
+    min-width: 44px;
+    max-width: 42%;
+    padding: 6px 15px 8px;
+    border-radius: 12px;
+    cursor: grab;
+    touch-action: none;
+}
+
+[data-sheet='map'] > .sheet__cue:active {
+    cursor: grabbing;
+}
+
+[data-sheet='map'] > .sheet__cue:focus-visible {
+    outline-offset: 3px;
+}
+
+[data-sheet='map'] > .sheet__cue:nth-of-type(2) {
+    background: var(--topic-1);
+}
+
+[data-sheet='map'] > .sheet__cue:nth-of-type(4) {
+    background: var(--topic-2);
+}
+
+[data-sheet='map'] > .sheet__cue:nth-of-type(6) {
+    background: var(--topic-3);
+}
+
+[data-sheet='map'] > .sheet__cue:nth-of-type(8) {
+    background: var(--topic-4);
+}
+
+[data-sheet='map'] > .sheet__note {
+    width: max-content;
+    max-width: min(34%, 230px);
+    padding-block: 5px;
+    background: #fff;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    pointer-events: none;
+}
+
 /* Фоторедактор: тот же вид, что у самого приложения */
 .cover--editor {
     --tick: #5c5c57;
@@ -895,6 +1122,15 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .project--wide {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .project--wide .cover {
+        order: 0;
+    }
+
     .cover--towerloop {
         height: clamp(400px, 104vw, 620px);
     }
@@ -918,12 +1154,44 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .cover--konspekt {
+        gap: 12px;
+        padding: 14px 12px 12px;
+    }
+
+    .sheet {
+        --gap: 16px;
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    [data-sheet='cornell'] {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .sheet > .sheet__title {
+        font-size: 1.6rem;
+    }
+
+    [data-sheet='map'] > .sheet__cue {
+        padding-inline: 11px;
+    }
+
+    [data-sheet='map'] > .sheet__note {
+        max-width: 43%;
+        font-size: 0.8rem;
+    }
+
     .project .cover {
         height: 440px;
     }
 
     .project .cover--editor {
         height: 500px;
+    }
+
+    .project .cover--konspekt {
+        height: 520px;
     }
 
     .actions .button {
@@ -949,6 +1217,10 @@
 }
 
 @media (max-width: 380px) {
+    [data-sheet='cornell'] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+
     .editor__bar {
         right: 8px;
         left: 8px;

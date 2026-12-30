@@ -11,6 +11,7 @@ import { mountContact } from './contact.js';
 import { mountArzni } from './covers/arzni.js';
 import { mountCinema } from './covers/cinema.js';
 import { mountGallery } from './covers/gallery.js';
+import { mountKonspekt } from './covers/konspekt.js';
 import { mountTowerloop } from './covers/towerloop.js';
 import { mountDock } from './dock.js';
 import { mountHero } from './hero.js';
@@ -27,6 +28,7 @@ mountTheme($('[data-theme-toggle]'));
 mountHero($('.hero'));
 mountDock($('[data-dock]'));
 mountTowerloop($('[data-towerloop]'));
+mountKonspekt($('[data-cover="konspekt"]'));
 const editor = $('[data-cover="editor"]');
 whenNear(editor, async () => {
     try {
