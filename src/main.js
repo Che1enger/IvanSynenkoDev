@@ -45,5 +45,5 @@ mountCinema($('[data-cover="cinema"]'));
 mountArzni($('[data-cover="arzni"]'));
 mountCareer($('[data-career]'));
 mountPortrait($('[data-portrait]'));
-mountTools($('[data-tools]'), $('[data-tools-used]'));
+mountTools($('.tools__grid'), $('[data-tools-used]'));
 mountContact($('#contact'));
