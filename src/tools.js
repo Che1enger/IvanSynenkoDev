@@ -7,22 +7,23 @@ const PLACES = {
     gallery: '<a href="#work">Gallery</a>',
     cinema: '<a href="#work">Cinema</a>',
     arzni: '<a href="#work">ARZNI</a>',
+    vihik: '<a href="#work">Eesti keele vihik</a>',
     mobidev: '<a href="#experience">Mobidev</a>',
     freelance: '<a href="#experience">freelance work</a>',
 };
-const { towerloop, konspekt, editor, gallery, cinema, arzni, mobidev, freelance } = PLACES;
+const { towerloop, konspekt, editor, gallery, cinema, arzni, vihik, mobidev, freelance } = PLACES;
 
 /** [значок, название, где использовал] */
 const TOOLS = [
     ['react', 'React', [towerloop, konspekt, editor, gallery, cinema, mobidev]],
-    ['javascript', 'JavaScript', [towerloop, gallery, arzni]],
+    ['javascript', 'JavaScript', [towerloop, gallery, vihik, arzni]],
     ['typescript', 'TypeScript', [konspekt, editor, cinema, freelance]],
     ['redux', 'Redux', [mobidev]],
     ['threedotjs', 'Three.js', [towerloop, 'and the tower on this page']],
     ['html5', 'HTML', [arzni, 'and this page']],
-    ['css', 'CSS', [konspekt, editor, cinema, arzni, 'and this page']],
+    ['css', 'CSS', [konspekt, editor, cinema, vihik, arzni, 'and this page']],
     ['sass', 'SCSS', []],
-    ['nodedotjs', 'Node.js', [towerloop]],
+    ['nodedotjs', 'Node.js', [towerloop, vihik]],
     ['socketdotio', 'Socket.IO', [towerloop]],
     ['mongodb', 'MongoDB', [towerloop]],
     ['capacitor', 'Capacitor', [towerloop]],

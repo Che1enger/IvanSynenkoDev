@@ -1117,6 +1117,158 @@
     object-fit: contain;
 }
 
+/* Эстонская тетрадь: лист в клетку с красными полями, как на самом сайте. Обложка слева, чтобы не повторять соседнюю широкую карточку */
+.project--flip {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.project--flip .cover {
+    order: 0;
+}
+
+.cover--vihik {
+    --violet: #40269e;
+    --red: #c8173f;
+    --well: rgba(255, 255, 255, 0.16);
+    --thumb: #fff;
+    --ink: #1f1942;
+    --muted: #e3dcff;
+    --hand: 'Bad Script', 'Segoe Script', cursive;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 22px;
+    padding: 28px 28px 16px;
+    background: #3b2394;
+    color: var(--ink);
+}
+
+.page {
+    --cell: 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--cell);
+    align-items: center;
+    padding: 0 20px 0 calc(var(--cell) * 3);
+    border-radius: 4px;
+    background:
+        linear-gradient(#f08aa0, #f08aa0) calc(var(--cell) * 2) 0 / 2px 100% no-repeat,
+        linear-gradient(#e4e0f7 1px, transparent 1px) 0 0 / 100% var(--cell),
+        linear-gradient(90deg, #e4e0f7 1px, transparent 1px) 0 0 / var(--cell) 100%,
+        #fff;
+    box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.2);
+    transform: rotate(-0.6deg);
+}
+
+.clock {
+    justify-self: center;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
+}
+
+.clock:active {
+    cursor: grabbing;
+}
+
+.cover--vihik .clock:focus-visible {
+    outline-color: var(--red);
+}
+
+.clock__face {
+    fill: #fff;
+    stroke: var(--violet);
+    stroke-width: 7;
+}
+
+.clock__tick {
+    stroke: #5d5785;
+    stroke-width: 2;
+}
+
+.clock__tick--big {
+    stroke: var(--ink);
+    stroke-width: 4;
+}
+
+.clock text {
+    fill: var(--ink);
+    font: 400 31px var(--hand);
+    text-anchor: middle;
+}
+
+.clock__hand {
+    stroke: var(--violet);
+    stroke-linecap: round;
+    stroke-width: 7;
+}
+
+.clock__hand--hour {
+    stroke-width: 12;
+}
+
+.clock [data-hands] circle {
+    fill: var(--violet);
+}
+
+[data-mark='wrong'] .clock__hand {
+    stroke: var(--red);
+}
+
+[data-mark='wrong'] .clock [data-hands] circle {
+    fill: var(--red);
+}
+
+/* Строки тетради: высота каждой кратна клетке, иначе текст съезжает с линеек */
+.page__lines {
+    align-self: start;
+    padding-top: calc(var(--cell) * 2);
+}
+
+.page__phrase {
+    position: relative;
+    top: 7px;
+    min-height: calc(var(--cell) * 6);
+    align-content: end;
+    color: var(--violet);
+    font: 400 clamp(1.45rem, 2.1vw, 1.8rem) / calc(var(--cell) * 2) var(--hand);
+    text-wrap: balance;
+}
+
+.page__time {
+    position: relative;
+    top: 17px;
+    height: calc(var(--cell) * 2);
+    font-size: 1.25rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: calc(var(--cell) * 2);
+}
+
+.page__note {
+    position: relative;
+    top: 5px;
+    min-height: calc(var(--cell) * 3);
+    font-size: 1rem;
+    line-height: var(--cell);
+}
+
+[data-mark='wrong'] .page__note,
+[data-mark='right'] .page__note {
+    color: var(--red);
+    font: 400 1.1rem / var(--cell) var(--hand);
+}
+
+.cover--vihik .segmented button:not([aria-pressed='true']) {
+    color: #fff;
+}
+
+.cover--vihik .segmented :focus-visible {
+    outline-color: #fff;
+}
+
 @media (max-width: 940px) {
     .feature {
         grid-template-columns: minmax(0, 1fr);
@@ -1192,6 +1344,41 @@
 
     .project .cover--konspekt {
         height: 520px;
+    }
+
+    .project .cover--vihik {
+        height: 560px;
+    }
+
+    .cover--vihik {
+        gap: 20px;
+        padding: 16px 18px 12px 12px;
+    }
+
+    .page {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 0;
+        padding: var(--cell) 14px 0 calc(var(--cell) * 2 + 14px);
+    }
+
+    .clock {
+        width: calc(var(--cell) * 9);
+        margin-left: -14px;
+    }
+
+    .page__lines {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .page__phrase {
+        min-height: calc(var(--cell) * 4);
+        font-size: 1.4rem;
+    }
+
+    .page__time {
+        display: none;
     }
 
     .actions .button {
